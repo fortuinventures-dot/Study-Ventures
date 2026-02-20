@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA Uni Papers Hub | South African University Exam Resources</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --secondary: #f59e0b;
+            --accent: #10b981;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--secondary);
+            font-size: 1.75rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, #1e40af 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-30px, -30px) rotate(180deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .search-box {
+            background: white;
+            padding: 0.5rem;
+            border-radius: 50px;
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            outline: none;
+            background: transparent;
+        }
+
+        .search-box button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .search-box button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(245, 158, 11, 0.3);
+        }
+
+        /* Stats Bar */
+        .stats {
+            background: white;
+            padding: 2rem;
+            margin: -2rem auto 0;
+            max-width: 1000px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: var(--gray);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(30, 58, 138, 0.2);
+        }
+
+        /* University Grid */
+        .university-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .uni-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+            border: 1px solid rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .uni-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .uni-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .uni-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .uni-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .uni-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-light), var(--primary));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .uni-title h3 {
+            font-size: 1.25rem;
+            color: var(--dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .uni-title span {
+            font-size: 0.875rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .uni-details {
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            color: var(--gray);
+        }
+
+        .detail-row i {
+            color: var(--accent);
+            width: 20px;
+        }
+
+        .access-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: #dbeafe;
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .access-badge.restricted {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .uni-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.875rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e40af;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(30, 58, 138, 0.2);
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: var(--dark);
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        /* Alternative Resources Section */
+        .resources-section {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+            box-shadow: var(--shadow);
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .resource-card {
+            border: 2px solid #f1f5f9;
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .resource-card:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-3px);
+        }
+
+        .resource-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #fef3c7, #f59e0b);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .resource-card h4 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .resource-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .resource-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .resource-link:hover {
+            gap: 0.75rem;
+        }
+
+        /* Tips Section */
+        .tips-section {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            border-radius: 30px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tips-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 50%;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tip-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .tip-number {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .tip-card h4 {
+            margin-bottom: 0.5rem;
+        }
+
+        .tip-card p {
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .disclaimer {
+            background: rgba(255,255,255,0.05);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            border-left: 4px solid var(--secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .university-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                margin: -1rem 1rem 0;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Loading State */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>SA Uni Papers</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#universities">Universities</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#tips">Study Tips</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Access Past Exam Papers from South Africa's Top Universities</h1>
+            <p>Your centralized hub for official exam resources, past papers, and study materials from UCT, Wits, UP, UKZN, and more.</p>
+            <div class="search-box">
+                <input type="text" placeholder="Search for a university or course code..." id="searchInput">
+                <button onclick="searchPapers()">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="stat-item">
+            <span class="stat-number">12+</span>
+            <span class="stat-label">Universities</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">50k+</span>
+            <span class="stat-label">Past Papers</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label">Official Sources</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">Free</span>
+            <span class="stat-label">Access</span>
+        </div>
+    </div>
+
+    <!-- Universities Section -->
+    <div class="container" id="universities">
+        <div class="section-header">
+            <h2>University Portals</h2>
+            <p>Direct links to official past paper repositories. Click to access your institution's exam database.</p>
+        </div>
+
+        <div class="filter-tabs">
+            <button class="filter-btn active" onclick="filterUnis('all')">All Universities</button>
+            <button class="filter-btn" onclick="filterUnis('gauteng')">Gauteng</button>
+            <button class="filter-btn" onclick="filterUnis('wc')">Western Cape</button>
+            <button class="filter-btn" onclick="filterUnis('kzn')">KwaZulu-Natal</button>
+            <button class="filter-btn" onclick="filterUnis('freestate')">Free State</button>
+        </div>
+
+        <div class="university-grid" id="uniGrid">
+            <!-- UCT -->
+            <div class="uni-card" data-region="wc">
+                <div class="uni-header">
+                    <div class="uni-icon">UCT</div>
+                    <div class="uni-title">
+                        <h3>University of Cape Town</h3>
+                        <span>Western Cape</span>
+                    </div>
+                </div>
+                <div class="access-badge">
+                    <i class="fas fa-lock-open"></i> Student Access Required
+                </div>
+                <div class="uni-details">
+                    <div class="detail-row">
+                        <i class="fas fa-database"></i>
+                        <span>Papers from June 2008 onwards</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-laptop"></i>
+                        <span>Via Vula LMS</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-clock"></i>
+                        <span>24/7 Online Access</span>
+                    </div>
+                </div>
+                <div class="uni-actions">
+                    <a href="https://vula.uct.ac.za/" target="_blank" class="btn btn-primary">
+                        <i class="fas fa-external-link-alt"></i> Access Portal
+                    </a>
+                    <button class="btn btn-secondary" onclick="showGuide('uct')">
+                        <i class="fas fa-info-circle"></i> Guide
+                    </button>
+                </div>
+            </div>
+
+            <!-- UP -->
+            <div class="uni-card" data-region="gauteng">
+                <div class="uni-header">
+                    <div class="uni-icon">UP</div>
+                    <div class="uni-title">
+                        <h3>University of Pretoria</h3>
+                        <span>Gauteng</span>
+                    </div>
+                </div>
+                <div class="access-badge">
+                    <i class="fas fa-globe"></i> Public Access
+                </div>
+                <div class="uni-details">
+                    <div class="detail-row">
+                        <i class="fas fa-database"></i>
+                        <span>2008-2013 (4 papers) + 2014+ (1 paper)</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-search"></i>
+                        <span>Search by course code (e.g., "INL 120")</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Not all courses available</span>
+                    </div>
+                </div>
+                <div class="uni-actions">
+                    <a href="https://www.library.up.ac.za/" target="_blank" class="btn btn-primary">
+                        <i class="fas fa-external-link-alt"></i> Access Portal
+                    </a>
+                    <button class="btn btn-secondary" onclick="showGuide('up')">
+                        <i class="fas fa-info-circle"></i> Guide
+                    </button>
+                </div>
+            </div>
+
+            <!-- UKZN -->
+            <div class="uni-card" data-region="kzn">
+                <div class="uni-header">
+                    <div class="uni-icon">UKZN</div>
+                    <div class="uni-title">
+                        <h3>University of KwaZulu-Natal</h3>
+                        <span>KwaZulu-Natal</span>
+                    </div>
+                </div>
+                <div class="access-badge restricted">
+                    <i class="fas fa-lock"></i> Library Login Required
+                </div>
+                <div class="uni-details">
+                    <div class="detail-row">
+                        <i class="fas fa-book"></i>
+                        <span>Via Library LibGuides</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-building"></i>
+                        <span>School of MIG & others</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-id-card"></i>
+                        <span>Student credentials needed</span>
+                    </div>
+                </div>
+                <div class="uni-actions">
+                    <a href="https://libraryguides.ukzn.ac.za/" target="_blank" class="btn btn-primary">
+                        <i class="fas fa-external-link-alt"></i> Access Portal
+                    </a>
+                    <button class="btn btn-secondary" onclick="showGuide('ukzn')">
+                        <i class="fas fa-info-circle"></i> Guide
+                    </button>
+                </div>
+            </div>
+
+            <!-- UJ -->
+            <div class="uni-card" data-region="gauteng">
+                <div class="uni-header">
+                    <div class="uni-icon">UJ</div>
+                    <div class="uni-title">
+                        <h3>University of Johannesburg</h3>
+                        <span>Gauteng</span>
+                    </div>
+                </div>
+                <div class="access-badge restricted">
+                    <i class="fas fa-lock"></i> Student Login Required
+                </div>
+                <div class="uni-details">
+                    <div class="detail-row">
+                        <i class="fas fa-folder-open"></i>
+                        <span>Online Exam Papers Section</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-laptop"></i>
+                        <span>Course Reserves Portal</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-envelope"></i>
+                        <span>Contact: libinfo@uj.ac.za</span>
+                    </div>
+                </div>
+                <div class="uni-actions">
+                    <a href="https://www.uj.ac.za/library/course-reserves/" target="_blank" class="btn btn-primary">
+                        <i class="fas fa-external-link-alt"></i> Access Portal
+                    </a>
+                    <button class="btn btn-secondary" onclick="showGuide('uj')">
+                        <i class="fas fa-info-circle"></i> Guide
+                    </button>
+                </div>
+            </div>
+
+            <!-- UFS -->
+            <div class="uni-card" data-region="freestate">
+                <div class="uni-header">
+                    <div class="uni-icon">UFS</div>
+                    <div class="uni-title">
+                        <h3>University of Free State</h3>
+                        <span>Free State</span>
+                    </div>
+                </div>
+                <div class="access-badge restricted">
+                    <i class="fas fa-lock"></i> UFS Credentials Required
+                </div>
+                <div class="uni-details">
+                    <div class="detail-row">
+                        <i class="fas fa-user"></i>
+                        <span>Login with UFS username</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-phone"></i>
+                        <span>Support: +27(0)51 401 2442</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Student Desk assistance</span>
+                    </div>
+                </div>
+                <div class="uni-actions">
+                    <a href="https://www.ufs.ac.za/library/" target="_blank" class="btn btn-primary">
+                        <i class="fas fa-external-link-alt"></i> Access Portal
+                    </a>
+                    <button class="btn btn-secondary" onclick="showGuide('ufs')">
+                        <i class="fas fa-info-circle"></i> Guide
+                    </button>
+                </div>
+            </div>
+
+            <!-- UNISA -->
+            <div class="uni-card" data-region="gauteng">
+                <div class="uni-header">
+                    <div class="uni-icon">UNI</div>
+                    <div class="uni-title">
+                        <h3>UNISA</h3>
+                        <span>Distance Learning</span>
+                    </div>
+                </div>
+                <div class="access-badge restricted">
+                    <i class="fas fa-lock"></i> myUnisa Login Required
+                </div>
+                <div class="uni-details">
+                    <div class="detail-row">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>Library does NOT keep papers</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-globe"></i>
+                        <span>Available on myUnisa/myExams</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-calendar"></i>
+                        <span>Usually preceding year's papers</span>
+                    </div>
+                </div>
+                <div class="uni-actions">
+                    <a href="https://my.unisa.ac.za/" target="_blank" class="btn btn-primary">
+                        <i class="fas fa-external-link-alt"></i> myUnisa Portal
+                    </a>
+                    <a href="https://myexams.unisa.ac.za/portal" target="_blank" class="btn btn-secondary">
+                        <i class="fas fa-edit"></i> myExams
+                    </a>
+                </div>
+            </div>
+
+            <!-- Wits -->
+            <div class="uni-card" data-region="gauteng">
+                <div class="uni-header">
+                    <div class="uni-icon">WIT</div>
+                    <div class="uni-title">
+                        <h3>University of Witwatersrand</h3>
+                        <span>Gauteng</span>
+                    </div>
+                </div>
+                <div class="access-badge restricted">
+                    <i class="fas fa-lock"></i> Library Access
+                </div>
+                <div class="uni-details">
+                    <div class="detail-row">
+                        <i class="fas fa-book-reader"></i>
+                        <span>Via Wits Library e-Reserves</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Course-specific collections</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-key"></i>
+                        <span>Student number required</span>
+                    </div>
+                </div>
+                <div class="uni-actions">
+                    <a href="https://www.wits.ac.za/library/" target="_blank" class="btn btn-primary">
+                        <i class="fas fa-external-link-alt"></i> Library Portal
+                    </a>
+                    <button class="btn btn-secondary" onclick="showGuide('wits')">
+                        <i class="fas fa-info-circle"></i> Guide
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stellenbosch -->
+            <div class="uni-card" data-region="wc">
+                <div class="uni-header">
+                    <div class="uni-icon">US</div>
+                    <div class="uni-title">
+                        <h3>Stellenbosch University</h3>
+                        <span>Western Cape</span>
+                    </div>
+                </div>
+                <div class="access-badge restricted">
+                    <i class="fas fa-lock"></i> Student Access
+                </div>
+                <div class="uni-details">
+                    <div class="detail-row">
+                        <i class="fas fa-archive"></i>
+                        <span>SUNScholar Repository</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-search"></i>
+                        <span>Search by faculty/course</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Restricted to SU community</span>
+                    </div>
+                </div>
+                <div class="uni-actions">
+                    <a href="https://scholar.sun.ac.za/" target="_blank" class="btn btn-primary">
+                        <i class="fas fa-external-link-alt"></i> SUNScholar
+                    </a>
+                    <button class="btn btn-secondary" onclick="showGuide('su')">
+                        <i class="fas fa-info-circle"></i> Guide
+                    </button>
+                </div>
+            </div>
+
+            <!-- NWU -->
+            <div class="uni-card" data-region="gauteng">
+                <div class="uni-header">
+                    <div class="uni-icon">NWU</div>
+                    <div class="uni-title">
+                        <h3>North-West University</h3>
+                        <span>North West / Gauteng</span>
+                    </div>
+                </div>
+                <div class="access-badge restricted">
+                    <i class="fas fa-lock"></i> Student Login
+                </div>
+                <div class="uni-details">
+                    <div class="detail-row">
+                        <i class="fas fa-university"></i>
+                        <span>Library e-Reserves System</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>All 3 campuses included</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Active registration required</span>
+                    </div>
+                </div>
+                <div class="uni-actions">
+                    <a href="https://www.nwu.ac.za/library/" target="_blank" class="btn btn-primary">
+                        <i class="fas fa-external-link-alt"></i> Library Portal
+                    </a>
+                    <button class="btn btn-secondary" onclick="showGuide('nwu')">
+                        <i class="fas fa-info-circle"></i> Guide
+                    </button>
+                </div>
+            </div>
+
+            <!-- Rhodes -->
+            <div class="uni-card" data-region="wc">
+                <div class="uni-header">
+                    <div class="uni-icon">RU</div>
+                    <div class="uni-title">
+                        <h3>Rhodes University</h3>
+                        <span>Eastern Cape</span>
+                    </div>
+                </div>
+                <div class="access-badge restricted">
+                    <i class="fas fa-lock"></i> Student Access
+                </div>
+                <div class="uni-details">
+                    <div class="detail-row">
+                        <i class="fas fa-book"></i>
+                        <span>Library Past Papers Collection</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-laptop-house"></i>
+                        <span>RUconnected LMS</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-envelope"></i>
+                        <span>library@ru.ac.za</span>
+                    </div>
+                </div>
+                <div class="uni-actions">
+                    <a href="https://www.ru.ac.za/library/" target="_blank" class="btn btn-primary">
+                        <i class="fas fa-external-link-alt"></i> Access Portal
+                    </a>
+                    <button class="btn btn-secondary" onclick="showGuide('ru')">
+                        <i class="fas fa-info-circle"></i> Guide
+                    </button>
+                </div>
+            </div>
+
+            <!-- CPUT -->
+            <div class="uni-card" data-region="wc">
+                <div class="uni-header">
+                    <div class="uni-icon">CP</div>
+                    <div class="uni-title">
+                        <h3>Cape Peninsula UT</h3>
+                        <span>Western Cape</span>
+                    </div>
+                </div>
+                <div class="access-badge restricted">
+                    <i class="fas fa-lock"></i> Student Login
+                </div>
+                <div class="uni-details">
+                    <div class="detail-row">
+                        <i class="fas fa-tools"></i>
+                        <span>Technical & Vocational Focus</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-database"></i>
+                        <span>Digital Paper Repository</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>Library support available</span>
+                    </div>
+                </div>
+                <div class="uni-actions">
+                    <a href="https://www.cput.ac.za/academic/faculties/" target="_blank" class="btn btn-primary">
+                        <i class="fas fa-external-link-alt"></i> Access Portal
+                    </a>
+                    <button class="btn btn-secondary" onclick="showGuide('cput')">
+                        <i class="fas fa-info-circle"></i> Guide
+                    </button>
+                </div>
+            </div>
+
+            <!-- TUT -->
+            <div class="uni-card" data-region="gauteng">
+                <div class="uni-header">
+                    <div class="uni-icon">TUT</div>
+                    <div class="uni-title">
+                        <h3>Tshwane University</h3>
+                        <span>Gauteng</span>
+                    </div>
+                </div>
+                <div class="access-badge restricted">
+                    <i class="fas fa-lock"></i> Student Access
+                </div>
+                <div class="uni-details">
+                    <div class="detail-row">
+                        <i class="fas fa-book-open"></i>
+                        <span>Library Exam Papers</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-globe-africa"></i>
+                        <span>Multi-campus access</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fas fa-info"></i>
+                        <span>Contact faculty librarians</span>
+                    </div>
+                </div>
+                <div class="uni-actions">
+                    <a href="https://www.tut.ac.za/" target="_blank" class="btn btn-primary">
+                        <i class="fas fa-external-link-alt"></i> Main Portal
+                    </a>
+                    <button class="btn btn-secondary" onclick="showGuide('tut')">
+                        <i class="fas fa-info-circle"></i> Guide
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alternative Resources -->
+    <div class="container" id="resources">
+        <div class="resources-section">
+            <div class="section-header">
+                <h2>Alternative Resources</h2>
+                <p>Third-party platforms with additional study materials and shared resources.</p>
+            </div>
+            
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">
+                        <i class="fas fa-share-alt"></i>
+                    </div>
+                    <h4>StuDocu</h4>
+                    <p>86,800+ UP documents plus resources from Wits, UCT, UKZN. Includes lecture notes, summaries, and some past papers.</p>
+                    <a href="https://www.studocu.com/en-za" target="_blank" class="resource-link">
+                        Visit StuDocu <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon" style="background: linear-gradient(135deg, #dbeafe, #3b82f6);">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h4>Course Hero</h4>
+                    <p>20,000+ UP documents covering Law, Engineering, Accounting, and Computer Science. Community-driven content.</p>
+                    <a href="https://www.coursehero.com/" target="_blank" class="resource-link">
+                        Visit Course Hero <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon" style="background: linear-gradient(135deg, #d1fae5, #10b981);">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h4>SAICA Exam Papers</h4>
+                    <p>Official accounting exams: IAC (Initial Assessment) and ITC (Initial Test of Competence) with solutions.</p>
+                    <a href="https://www.saica.org.za/become-a-member/future-members/exam-information/past-exam-papers/" target="_blank" class="resource-link">
+                        Visit SAICA <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon" style="background: linear-gradient(135deg, #fce7f3, #ec4899);">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>Student WhatsApp Groups</h4>
+                    <p>Join faculty-specific groups where students share resources. Check your student society pages for links.</p>
+                    <a href="#" class="resource-link" onclick="alert('Check your university\'s student portal or SRC pages for official group links.')">
+                        How to Join <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tips Section -->
+    <div class="container" id="tips">
+        <div class="tips-section">
+            <div class="section-header" style="color: white;">
+                <h2>Pro Tips for Finding Papers</h2>
+                <p style="opacity: 0.8;">Maximize your chances of finding the past papers you need.</p>
+            </div>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-number">1</div>
+                    <h4>Start with Official Portals</h4>
+                    <p>Always check your university's library website first. These are free, legitimate, and most comprehensive.</p>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-number">2</div>
+                    <h4>Use Correct Course Codes</h4>
+                    <p>Search with spaces (e.g., "COS 110" not "COS110"). Different years may use different codes.</p>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-number">3</div>
+                    <h4>Check Multiple Years</h4>
+                    <p>Coverage varies by department. If 2023 isn't there, try 2022 or 2021. Patterns repeat across years.</p>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-number">4</div>
+                    <h4>Contact Lecturers Directly</h4>
+                    <p>If papers aren't in the system, email your lecturer. They can provide samples or explain why they're restricted.</p>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-number">5</div>
+                    <h4>Join Peer Networks</h4>
+                    <p>Student WhatsApp/Telegram groups often have shared Google Drives with organized paper collections.</p>
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-number">6</div>
+                    <h4>Check Faculty Noticeboards</h4>
+                    <p>Some departments post physical copies or QR codes to digital collections on noticeboards.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="footer-content">
+            <div class="logo" style="justify-content: center; margin-bottom: 1.5rem; color: white;">
+                <i class="fas fa-graduation-cap"></i>
+                <span>SA Uni Papers Hub</span>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#universities">Universities</a>
+                <a href="#resources">Resources</a>
+                <a href="#tips">Study Tips</a>
+                <a href="mailto:info@saunipapers.co.za">Contact</a>
+            </div>
+
+            <div class="disclaimer">
+                <strong>Important Disclaimer:</strong> This portal provides links to official university resources only. 
+                We do not host any exam papers. All resources are property of their respective institutions. 
+                Access to restricted papers requires valid student credentials. Using past papers for study is encouraged; 
+                sharing current exam content constitutes academic dishonesty. Always follow your institution's academic integrity policies.
+            </div>
+
+            <p style="margin-top: 2rem; opacity: 0.6; font-size: 0.9rem;">
+                © 2025 SA Uni Papers Hub. Not affiliated with any university. Educational resource only.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Guide Modal -->
+    <div id="guideModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; justify-content: center; align-items: center; padding: 2rem;">
+        <div style="background: white; max-width: 600px; width: 100%; border-radius: 20px; padding: 2rem; position: relative; max-height: 80vh; overflow-y: auto;">
+            <button onclick="closeGuide()" style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--gray);">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="guideContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // Filter Universities
+        function filterUnis(region) {
+            const cards = document.querySelectorAll('.uni-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                if (region === 'all' || card.dataset.region === region) {
+                    card.style.display = 'block';
+                    card.classList.add('fade-in');
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Search Functionality
+        function searchPapers() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.uni-card');
+            
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(query)) {
+                    card.style.display = 'block';
+                    card.classList.add('fade-in');
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Scroll to universities section
+            document.getElementById('universities').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Enter key for search
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') searchPapers();
+        });
+
+        // Guide Modal Content
+        const guides = {
+            uct: `
+                <h3><i class="fas fa-graduation-cap" style="color: var(--primary);"></i> UCT Past Papers Guide</h3>
+                <div style="margin-top: 1.5rem;">
+                    <h4>Step-by-Step Access:</h4>
+                    <ol style="line-height: 2; margin-left: 1rem;">
+                        <li>Log into <strong>Vula</strong> using your UCT credentials</li>
+                        <li>Click on <strong>"My Active Sites"</strong> in the top navigation</li>
+                        <li>Look for <strong>"Electronic Exam Papers"</strong> in the list</li>
+                        <li>Browse by faculty or search by course code</li>
+                        <li>Download PDFs directly (requires valid registration)</li>
+                    </ol>
+                    
+                    <div style="background: #fef3c7; padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                        <strong>Note:</strong> Papers available from June 2008 onwards. If you can't find a specific course, contact your department secretary.
+                    </div>
+                    
+                    <h4 style="margin-top: 1.5rem;">Need Help?</h4>
+                    <p>Contact UCT Library: <a href="mailto:help@uct.ac.za">help@uct.ac.za</a><br>
+                    Phone: +27 21 650 3703</p>
+                </div>
+            `,
+            up: `
+                <h3><i class="fas fa-graduation-cap" style="color: var(--primary);"></i> UP Past Papers Guide</h3>
+                <div style="margin-top: 1.5rem;">
+                    <h4>How to Search:</h4>
+                    <ol style="line-height: 2; margin-left: 1rem;">
+                        <li>Visit <strong>library.up.ac.za</strong></li>
+                        <li>Click on <strong>"Exam Papers"</strong> in the main menu</li>
+                        <li>Enter course code with space (e.g., "INL 120")</li>
+                        <li>Select your faculty from the dropdown</li>
+                        <li>Click search to view available papers</li>
+                    </ol>
+                    
+                    <div style="background: #dbeafe; padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                        <strong>Tip:</strong> UP has two collections: 2008-2013 (4 papers per course) and 2014+ (1 paper per course). Not all lecturers submit papers.
+                    </div>
+                    
+                    <h4 style="margin-top: 1.5rem;">Missing Papers?</h4>
+                    <p>Contact your faculty librarian or lecturer directly. Some departments keep separate collections.</p>
+                </div>
+            `,
+            ukzn: `
+                <h3><i class="fas fa-graduation-cap" style="color: var(--primary);"></i> UKZN Past Papers Guide</h3>
+                <div style="margin-top: 1.5rem;">
+                    <h4>Access Method:</h4>
+                    <ol style="line-height: 2; margin-left: 1rem;">
+                        <li>Go to <strong>libraryguides.ukzn.ac.za</strong></li>
+                        <li>Select your <strong>College/School</strong> (e.g., School of MIG)</li>
+                        <li>Navigate to the <strong>"Past Exam Papers"</strong> tab</li>
+                        <li>Login with your UKZN student credentials</li>
+                        <li>Browse by module code or year</li>
+                    </ol>
+                    
+                    <div style="background: #fee2e2; padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                        <strong>Important:</strong> Access is restricted to current UKZN students. If you encounter login issues, contact the Student Help Desk.
+                    </div>
+                </div>
+            `,
+            uj: `
+                <h3><i class="fas fa-graduation-cap" style="color: var(--primary);"></i> UJ Past Papers Guide</h3>
+                <div style="margin-top: 1.5rem;">
+                    <h4>Access Steps:</h4>
+                    <ol style="line-height: 2; margin-left: 1rem;">
+                        <li>Visit <strong>uj.ac.za/library/course-reserves</strong></li>
+                        <li>Click on <strong>"Online Exam Papers"</strong></li>
+                        <li>Login with your UJ student number and password</li>
+                        <li>Search by course code or lecturer name</li>
+                        <li>Download available PDFs</li>
+                    </ol>
+                    
+                    <p style="margin-top: 1rem;"><strong>Contact:</strong> libinfo@uj.ac.za for technical issues.</p>
+                </div>
+            `,
+            ufs: `
+                <h3><i class="fas fa-graduation-cap" style="color: var(--primary);"></i> UFS Past Papers Guide</h3>
+                <div style="margin-top: 1.5rem;">
+                    <h4>How to Access:</h4>
+                    <ol style="line-height: 2; margin-left: 1rem;">
+                        <li>Go to the UFS Library website</li>
+                        <li>Click on <strong>"Exam Papers"</strong> or <strong>"E-Reserves"</strong></li>
+                        <li>Login with your <strong>UFS username and password</strong></li>
+                        <li>Select your faculty and department</li>
+                        <li>Browse or search for specific modules</li>
+                    </ol>
+                    
+                    <div style="background: #dbeafe; padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                        <strong>Support:</strong> Student Desk +27(0)51 401 2442<br>
+                        Email: <a href="mailto:library@ufs.ac.za">library@ufs.ac.za</a>
+                    </div>
+                </div>
+            `,
+            unisa: `
+                <h3><i class="fas fa-graduation-cap" style="color: var(--primary);"></i> UNISA Past Papers Guide</h3>
+                <div style="margin-top: 1.5rem;">
+                    <h4>Important Note:</h4>
+                    <p>UNISA Library does NOT keep past exam papers. All papers are available through:</p>
+                    
+                    <h4 style="margin-top: 1rem;">Option 1: myUnisa</h4>
+                    <ol style="line-height: 2; margin-left: 1rem;">
+                        <li>Log into <strong>my.unisa.ac.za</strong></li>
+                        <li>Go to your <strong>module sites</strong></li>
+                        <li>Look for <strong>"Past Exam Papers"</strong> in the resources</li>
+                    </ol>
+                    
+                    <h4 style="margin-top: 1rem;">Option 2: myExams</h4>
+                    <ol style="line-height: 2; margin-left: 1rem;">
+                        <li>Visit <strong>myexams.unisa.ac.za/portal</strong></li>
+                        <li>Login with student number</li>
+                        <li>Access exam-related materials</li>
+                    </ol>
+                    
+                    <div style="background: #fef3c7; padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                        <strong>Tip:</strong> Papers are usually from the preceding year only. For older papers, check student forums or study groups.
+                    </div>
+                </div>
+            `,
+            wits: `
+                <h3><i class="fas fa-graduation-cap" style="color: var(--primary);"></i> Wits Past Papers Guide</h3>
+                <div style="margin-top: 1.5rem;">
+                    <h4>Access via Library:</h4>
+                    <ol style="line-height: 2; margin-left: 1rem;">
+                        <li>Visit <strong>www.wits.ac.za/library/</strong></li>
+                        <li>Navigate to <strong>"Electronic Reserves"</strong></li>
+                        <li>Login with Wits student credentials</li>
+                        <li>Search by course code or department</li>
+                    </ol>
+                    <p style="margin-top: 1rem;">Some faculties also post papers on the faculty-specific pages or Canvas.</p>
+                </div>
+            `,
+            su: `
+                <h3><i class="fas fa-graduation-cap" style="color: var(--primary);"></i> Stellenbosch Past Papers Guide</h3>
+                <div style="margin-top: 1.5rem;">
+                    <h4>SUNScholar Repository:</h4>
+                    <ol style="line-height: 2; margin-left: 1rem;">
+                        <li>Go to <strong>scholar.sun.ac.za</strong></li>
+                        <li>Search for your course code + "exam"</li>
+                        <li>Filter by date ( descending)</li>
+                        <li>Download open access papers</li>
+                    </ol>
+                    <p style="margin-top: 1rem;"><strong>Note:</strong> Some collections require SU network login or VPN access from off-campus.</p>
+                </div>
+            `,
+            nwu: `
+                <h3><i class="fas fa-graduation-cap" style="color: var(--primary);"></i> NWU Past Papers Guide</h3>
+                <div style="margin-top: 1.5rem;">
+                    <h4>Library E-Reserves:</h4>
+                    <ol style="line-height: 2; margin-left: 1rem;">
+                        <li>Visit <strong>www.nwu.ac.za/library/</strong></li>
+                        <li>Click on <strong>"Course Reserves" or "Exam Papers"</strong></li>
+                        <li>Select your campus (Potch, Mafikeng, or VTC)</li>
+                        <li>Login with NWU student number</li>
+                        <li>Browse by faculty</li>
+                    </ol>
+                </div>
+            `,
+            ru: `
+                <h3><i class="fas fa-graduation-cap" style="color: var(--primary);"></i> Rhodes Past Papers Guide</h3>
+                <div style="margin-top: 1.5rem;">
+                    <h4>Access Methods:</h4>
+                    <ol style="line-height: 2; margin-left: 1rem;">
+                        <li>Library website: <strong>www.ru.ac.za/library/</strong></li>
+                        <li>RUconnected LMS (some faculties)</li>
+                        <li>Faculty-specific Google Drives (ask your class rep)</li>
+                    </ol>
+                    <p style="margin-top: 1rem;">Contact: <a href="mailto:library@ru.ac.za">library@ru.ac.za</a></p>
+                </div>
+            `,
+            cput: `
+                <h3><i class="fas fa-graduation-cap" style="color: var(--primary);"></i> CPUT Past Papers Guide</h3>
+                <div style="margin-top: 1.5rem;">
+                    <h4>Faculty-Based Access:</h4>
+                    <ol style="line-height: 2; margin-left: 1rem;">
+                        <li>Visit your <strong>faculty page</strong> on cput.ac.za</li>
+                        <li>Check the <strong>"Student Resources"</strong> section</li>
+                        <li>Some departments maintain their own repositories</li>
+                        <li>Contact your faculty librarian for access</li>
+                    </ol>
+                    <p style="margin-top: 1rem;">CPUT focuses on vocational and technical courses; paper availability varies by department.</p>
+                </div>
+            `,
+            tut: `
+                <h3><i class="fas fa-graduation-cap" style="color: var(--primary);"></i> TUT Past Papers Guide</h3>
+                <div style="margin-top: 1.5rem;">
+                    <h4>Access Information:</h4>
+                    <ol style="line-height: 2; margin-left: 1rem;">
+                        <li>Main portal: <strong>www.tut.ac.za</strong></li>
+                        <li>Navigate to <strong>Library Services</strong></li>
+                        <li>Look for <strong>"Past Exam Papers"</strong> section</li>
+                        <li>Login required for full access</li>
+                    </ol>
+                    <p style="margin-top: 1rem;"><strong>Tip:</strong> Contact faculty-specific librarians for the most comprehensive collections.</p>
+                </div>
+            `
+        };
+
+        function showGuide(uni) {
+            const modal = document.getElementById('guideModal');
+            const content = document.getElementById('guideContent');
+            content.innerHTML = guides[uni] || '<p>Guide coming soon!</p>';
+            modal.style.display = 'flex';
+        }
+
+        function closeGuide() {
+            document.getElementById('guideModal').style.display = 'none';
+        }
+
+        // Close modal on outside click
+        document.getElementById('guideModal').addEventListener('click', function(e) {
+            if (e.target === this) closeGuide();
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            alert('Mobile menu functionality would go here. On mobile, consider using the search function to quickly find your university.');
+        });
+    </script>
+</body>
+</html>
